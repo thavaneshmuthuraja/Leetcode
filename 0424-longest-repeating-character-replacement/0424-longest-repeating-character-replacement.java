@@ -12,11 +12,6 @@ class Solution {
             while(end-st+1 -mfreq> k)
             {
                 freq[s.charAt(st)-'A']--;
-                mfreq=0;
-                for(int i=0;i<26;++i)
-                {
-                    mfreq=Math.max(mfreq,freq[i]);
-                }
                 st++;
             }
             mlen=Math.max(mlen,end-st+1);
