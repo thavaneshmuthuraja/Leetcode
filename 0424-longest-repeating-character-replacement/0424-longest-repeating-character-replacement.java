@@ -9,7 +9,7 @@ class Solution {
             freq[cur-'A']++;
             mfreq=Math.max(mfreq,freq[cur-'A']);
 
-            while(end-st+1 -mfreq> k)
+            if(end-st+1 -mfreq> k)
             {
                 freq[s.charAt(st)-'A']--;
                 st++;
