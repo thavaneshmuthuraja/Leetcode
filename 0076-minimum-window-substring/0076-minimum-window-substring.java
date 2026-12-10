@@ -1,15 +1,12 @@
 class Solution {
     public String minWindow(String s, String t) {
         int []arr=new int [128];
-        Map<Character,Integer> mp2=new HashMap<>();
-        int m=s.length(),n=t.length(),st=0,end=0,fz=0,reslen=Integer.MAX_VALUE;
-        String res="";
+        int m=s.length(),n=t.length(),st=0,end=0,fz=0,reslen=Integer.MAX_VALUE,stindex=0;
 
         if(m<n) return "";
         for(int i=0;i<n;++i)
         {
             arr[(t.charAt(i))]++;
-            mp2.put(t.charAt(i),mp2.getOrDefault(t.charAt(i),0)+1);
         }
 
         while(end<m)
@@ -22,9 +19,9 @@ class Solution {
             arr[cur]--;
             while(fz==t.length())
             {
-                if(reslen>s.substring(st,end+1).length()){
-                    res=s.substring(st,end+1);
+                if(reslen>end-st+1){
                     reslen=end-st+1;
+                    stindex=st;
                 }
                 char temp=s.charAt(st);
                 arr[temp]++;
@@ -37,6 +34,7 @@ class Solution {
             end++;
 
         }
-        return res;
+        return reslen == Integer.MAX_VALUE ? "" :
+       s.substring(stindex, stindex + reslen);
     }
 }
