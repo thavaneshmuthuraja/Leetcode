@@ -1,4 +1,12 @@
--- Write your PostgreSQL query statement below
-select s.product_id,s.year as first_year, s.quantity,s.price
-from Sales as s
-where s.year=(select t.year from Sales as t where t.product_id =s.product_id order by t.year limit 1 );
+SELECT s.product_id,
+       s.year AS first_year,
+       s.quantity,
+       s.price
+FROM Sales s
+JOIN (
+    SELECT product_id, MIN(year) AS first_year
+    FROM Sales
+    GROUP BY product_id
+) t
+ON s.product_id = t.product_id
+AND s.year = t.first_year;
