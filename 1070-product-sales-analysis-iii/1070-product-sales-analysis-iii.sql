@@ -1,12 +1,6 @@
-SELECT s.product_id,
-       s.year AS first_year,
-       s.quantity,
-       s.price
-FROM Sales s
-JOIN (
-    SELECT product_id, MIN(year) AS first_year
-    FROM Sales
-    GROUP BY product_id
-) t
-ON s.product_id = t.product_id
-AND s.year = t.first_year;
+
+select  s.product_id ,temp.year as first_year ,s.quantity,s.price
+from Sales as s inner join
+(
+    select product_id ,min(year) as year from Sales group by product_id
+) as temp on s.product_id=temp.product_id and s.year=temp.year 
