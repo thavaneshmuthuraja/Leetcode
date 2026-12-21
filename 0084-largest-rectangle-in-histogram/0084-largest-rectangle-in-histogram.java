@@ -1,22 +1,23 @@
 class Solution {
-    public int largestRectangleArea(int[] h) {
-        int n=h.length,ans=0;
+    public int largestRectangleArea(int[] heights) {
+        int ans =0,curVal=0,n=heights.length,i=0;
         Stack<Integer> st=new Stack<>();
-        for(int i=0;i<=n;++i)
+        while(i<=n)
         {
-            int cur=(i==n) ? 0:h[i];
-
-            while(!st.isEmpty() && h[st.peek()]>cur)
+            curVal= i==n ? 0:heights[i];
+            while(!st.isEmpty() && heights[st.peek()]>curVal)
             {
-                int hei=h[st.pop()];
-                int wid=0;
-                if(st.isEmpty()) wid=i;
-                else {
-                    wid=i-st.peek()-1;
-                }
-                ans=Math.max(ans,hei*wid);
-            }
+                int idx=st.pop();
+                int h=heights[idx];
+                int w=0;
+
+                if(st.isEmpty()) w=i;
+                else w=i-st.peek()-1;
+
+                ans=Math.max(ans,h*w);
+            } 
             st.push(i);
+            i++;
         }
         return ans;
     }
