@@ -1,17 +1,14 @@
 class Solution {
     public boolean check(int[] nums) {
-
-        int n=nums.length-1,c=0;
-
-        for(int i=0;i<nums.length-1;i++)
-        {
-            if(nums[i]>nums[i+1])
-            {
-                if(nums[0]<nums[n]) return false;
-                c++;
+        int cnt=0,n=nums.length;
+        for(int i=0;i<nums.length-1;++i){
+            if(nums[i]>nums[i+1]){
+                if(nums[0]<nums[n-1])  return false;
+                cnt++;
             }
+            
+           
         }
-        return c==1||c==0;
-        
+        return cnt<=1 ? true:false;
     }
 }
