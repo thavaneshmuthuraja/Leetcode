@@ -1,13 +1,13 @@
 class Solution {
-    public int removeDuplicates(int[] arr) {
-        int i=0;
-        for(int j=1;j<arr.length;j++){
-            if(arr[i]!=arr[j]){
-                i++;
-                arr[i]=arr[j];
+    public int removeDuplicates(int[] nums) {
+        int ptr=0,val=Integer.MIN_VALUE;
+        for(int i=0;i<nums.length;++i)
+        {
+            if(val!=nums[i]){
+                val=nums[i];
+                nums[ptr++]=val;
             }
         }
-        return i+1;
-        
+        return ptr;
     }
 }
