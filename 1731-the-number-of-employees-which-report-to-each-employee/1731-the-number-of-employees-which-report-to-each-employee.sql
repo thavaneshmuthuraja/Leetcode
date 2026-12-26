@@ -1,7 +1,6 @@
 # Write your MySQL query statement below
-select reports_to as employee_id ,
-(select e2.name from Employees as e2 where e2.employee_id=e1.reports_to) as name,
-count(*) as reports_count, round(sum(age)/count(*)) as average_age
+select e1.employee_id , e1.name,count(*) as reports_count ,round(sum(e2.age)/count(*))  as average_age
 from Employees as e1 
-where !isNull(e1.reports_to)
-group by e1.reports_to order by e1.reports_to;
+join Employees as e2
+on e1.employee_id=e2.reports_to
+group by e1.employee_id order by e1.employee_id;
