@@ -1,39 +1,33 @@
 class Solution {
-    public int minLights(int[] lights) {
-        int []dif=new int[lights.length+9];
+    public int minLights(int[] l) {
+        int n=l.length,cnt=0;
+        int [] dif=new int [n+9];
 
-        for(int i=0;i<lights.length;i++)
+        for(int i=0;i<n;i++)
         {
-            if(lights[i]>0)
+            if(l[i]>0)
             {
-                int st=Math.max(0,i-lights[i]);
-                int end=Math.min(lights.length-1,i+lights[i]);
-                dif[st]+=lights[i];
-                dif[end+1]-=lights[i];
+                int st=Math.max(0,i-l[i]);
+                int end=Math.min(n-1,i+l[i]);
+                dif[st]+=l[i];
+                dif[end+1]-=l[i];
             }
         }
-
-        int []pre=new int [lights.length];
         int s=0;
-        for(int i=0;i<lights.length;i++)
+        for(int i=0;i<n;++i)
         {
             s+=dif[i];
-            pre[i]=s;
+            dif[i]=s;
         }
-        
-        int cnt=0;
-        int n=pre.length;
-        for(int i=0;i<pre.length;i++)
+
+        for(int i=0;i<n;++i)
         {
-            if(pre[i]!=0) continue;
-            if(pre[i]==0 && pre[Math.min(i+1,n-1)]==0)
-            {
+            if(dif[i]==0){
+                dif[i+1]=1;
+                if(i+2<n){
+                    dif[i+2]=1;
+                }
                 cnt++;
-                i+=2;
-            }else if(pre[i]==0)
-            {
-                cnt++;
-                i++;
             }
         }
         return cnt;
