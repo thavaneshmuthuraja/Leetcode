@@ -1,7 +1,7 @@
 class Solution {
     public int minLights(int[] l) {
         int n=l.length,cnt=0;
-        int [] dif=new int [n+9];
+        int [] dif=new int [n+2];
 
         for(int i=0;i<n;i++)
         {
