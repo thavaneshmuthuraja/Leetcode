@@ -9,9 +9,9 @@ where change_date<='2019-08-16'
 select product_id, new_price as price 
 from temp where rnk=1
 
-union all
+union 
 
-select distinct product_id , 10 as price
+select product_id , 10 as price
 from Products   
 where product_id not in
 (
