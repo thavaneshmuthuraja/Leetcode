@@ -1,20 +1,12 @@
 # Write your MySQL query statement below
-with temp as(
-select product_id , new_price ,change_date,
-rank() over(partition by product_id order by change_date desc) as rnk
-from Products 
-where change_date<='2019-08-16'
-)
-
-select product_id, new_price as price 
-from temp where rnk=1
-
-union 
-
-select product_id , 10 as price
-from Products   
-where product_id not in
+select a.product_id ,coalesce(p.new_price,10) as price from 
+(select distinct product_id from Products) a
+left join 
 (
-    select  t.product_id from temp t
-)
-;
+    select product_id,max(change_date) as change_date from Products
+    where change_date<='2019-08-16'
+    group by product_id
+) as  b on a.product_id=b.product_id
+left join
+Products p 
+on p.product_id=a.product_id and b.change_date=p.change_date ;
