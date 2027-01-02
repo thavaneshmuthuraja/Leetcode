@@ -2,9 +2,8 @@ class Solution {
     public int secondHighest(String s) {
         int max=-1,smax=-1,n=s.length();
 
-        for(int i=0;i<n;++i)
+        for(char t:s.toCharArray())
         {
-            char t=s.charAt(i);
             if(Character.isDigit(t))
             {
                 if(max==t-'0') continue;
